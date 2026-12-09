@@ -2,7 +2,7 @@
 
 > **What this project does:** Implements **`steelgate` (v0.7.0)**, a deterministic, schema-enforced data quality gate governing **37,293 open metallurgy records across three databases** (`D01`, `D04`, `D09`) with **64 Pandera & physics rules**, **Pint unit normalization** (length, stress, temperature, energy), **$\Sigma = 100\%$ alloy stoichiometry verification**, **Northcutt Confident Learning**, and **leakage-safe before/after recovery benchmarks**.
 
-Part of the [Computational Metallurgy Portfolio](https://github.com/ahmadishamulayadyakmal/metallurgy-project).
+Part of the [Computational Metallurgy Case Studies](https://github.com/ahmadishamulayadyakmal/metallurgy-project).
 
 ---
 
@@ -78,7 +78,7 @@ python -m pytest -v
 - **R09** ([DOI](https://doi.org/10.1007/s11431-020-1599-5)) — Xiong et al. (2020), *Science China Technological Sciences* — steel feature families and processing-parameter leakage risk (`StratifiedGroupKFold` mill-campaign test).
 - **Y2R12** ([DOI](https://doi.org/10.1186/2193-9772-3-8)) — Agrawal et al. (2014), *Integrating Materials and Manufacturing Innovation*, 3, 8 — error-modality confidence stratification motivating quality gates.
 - **D01** ([source](https://archive.ics.uci.edu/dataset/198/steel+plates+faults)) — Buscema et al. (2010), UCI Steel Plates Faults (CC BY 4.0, DOI `10.24432/C5J88N`).
-- **D02** ([source](https://scholar.google.com/)) — NEU-DET surface defect database provenance and mirror-licence verification contract.
+- **D02** — NEU-DET surface defect database (Song & Yan, *Applied Surface Science* 285, 2013, 858–864; metadata-only contract in [`data/SOURCES.md`](data/SOURCES.md), mirror licence must be verified before use; no raw imagery bundled).
 - **D09** ([source](https://archive.ics.uci.edu/dataset/851/steel+industry+energy+consumption)) — Sathishkumar et al. (2021), UCI Steel Industry Energy Consumption (CC BY 4.0).
 
 ---
