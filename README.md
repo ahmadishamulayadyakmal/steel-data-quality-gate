@@ -2,7 +2,7 @@
 
 > **What this project does:** Implements **`steelgate` (v0.7.0)**, a deterministic, schema-enforced data quality gate governing **37,293 open metallurgy records across three databases** (`D01`, `D04`, `D09`) with **64 Pandera & physics rules**, **Pint unit normalization** (length, stress, temperature, energy), **$\Sigma = 100\%$ alloy stoichiometry verification**, **Northcutt Confident Learning**, and **leakage-safe before/after recovery benchmarks**.
 
-Part of the [Computational Metallurgy Case Studies](https://github.com/ahmadishamulayadyakmal/metallurgy-project).
+Part of the [portfolio of open metallurgy projects](https://github.com/ahmadishamulayadyakmal).
 
 ---
 
