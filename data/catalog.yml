@@ -102,5 +102,5 @@ datasets:
       - rolled-in_scale
       - scratches
     notes: >-
-      Metadata-only camera inspection contract. No raw NEU-DET imagery is
+      Not used. Empty metadata schema only; no URL, licence or SHA-256 verified. No raw NEU-DET imagery is
       redistributed or committed in this repository.

@@ -1,4 +1,4 @@
-# Data-quality failures in a steel plate mill & multi-database quality gate (C02)
+# steelgate: data-quality gate for steel datasets
 
 > **What this project does:** Implements **`steelgate` (v0.7.0)**, a deterministic, schema-enforced data quality gate governing **37,293 open metallurgy records across three databases** (`D01`, `D04`, `D09`) with **64 Pandera & physics rules**, **Pint unit normalization** (length, stress, temperature, energy), **$\Sigma = 100\%$ alloy stoichiometry verification**, **Northcutt Confident Learning**, and **leakage-safe before/after recovery benchmarks**.
 
@@ -20,7 +20,7 @@ Open data only (**37,293 real records** across three pinned public archives + on
 - **UCI Steel Plates Faults (`D01`)**: CC BY 4.0, DOI `10.24432/C5J88N`, SHA-256 `cb8eb9859198b63f053e443513036b401746fa517ef58bd17c846c6741c93919` (`1,941` plates × `27` features × `7` fault classes).
 - **MatBench `matbench_steels` (`D04`)**: Public benchmark, DOI `10.1038/s41524-020-00406-3`, SHA-256 `473bc4957b2ea5e6465aef84bc29bb48ac34db27d69ea4ec5f508745c6fae252` (`312` steel alloys + official 5-fold splits).
 - **UCI Steel Industry Energy Consumption (`D09`)**: CC BY 4.0, UCI ID 851, SHA-256 `d82d28b33780ff1582507fcf08ae764ff648af459d58234370c551e62aadeaef` (`35,040` 15-min plant records).
-- **NEU-DET (`D02`)**: Metadata-only camera contract (`mirror_licence_unverified`; no raw imagery bundled).
+- **NEU-DET (`D02`)**: not used. Only an empty metadata schema exists (`neu_det_manifest_v1`). No download URL, licence or SHA-256 has been verified, no images are bundled, and no result in this repository depends on it.
 
 All corrupt-copy rejection and before/after perturbation experiments use **explicitly synthetic corruptions of `D01`, `D04`, and `D09`** evaluated strictly on **clean, untouched test splits**.
 
@@ -78,7 +78,7 @@ python -m pytest -v
 - **R09** ([DOI](https://doi.org/10.1007/s11431-020-1599-5)) — Xiong et al. (2020), *Science China Technological Sciences* — steel feature families and processing-parameter leakage risk (`StratifiedGroupKFold` mill-campaign test).
 - **Y2R12** ([DOI](https://doi.org/10.1186/2193-9772-3-8)) — Agrawal et al. (2014), *Integrating Materials and Manufacturing Innovation*, 3, 8 — error-modality confidence stratification motivating quality gates.
 - **D01** ([source](https://archive.ics.uci.edu/dataset/198/steel+plates+faults)) — Buscema et al. (2010), UCI Steel Plates Faults (CC BY 4.0, DOI `10.24432/C5J88N`).
-- **D02** — NEU-DET surface defect database (Song & Yan, *Applied Surface Science* 285, 2013, 858–864; metadata-only contract in [`data/SOURCES.md`](data/SOURCES.md), mirror licence must be verified before use; no raw imagery bundled).
+- **D02** - NEU-DET surface defect database (Song & Yan, *Applied Surface Science* 285, 2013, 858-864). Cited only. Not used or reproduced here; see the Data section.
 - **D09** ([source](https://archive.ics.uci.edu/dataset/851/steel+industry+energy+consumption)) — Sathishkumar et al. (2021), UCI Steel Industry Energy Consumption (CC BY 4.0).
 
 ---
@@ -95,7 +95,7 @@ python -m pytest -v
 ## Limitations
 
 - `D01`, `D04`, and `D09` are static public archives, not live plant streams; synthetic corruptions model stylized rather than plant-logged failure rates.
-- Raw NEU-DET (`D02`) imagery is **not** bundled because mirror licences vary and must be verified (`mirror_licence_verified == True`) prior to ingestion.
+- NEU-DET (`D02`) is not used: no verified URL, licence or SHA-256, no images, no result. The schema `neu_det_manifest_v1` is untested against real data.
 - Models evaluated here are data-quality benchmarks on public data only and must not be used for production release or structural design without plant validation.
 
 ---
