@@ -111,3 +111,24 @@ python -m pytest -v
 
 Only open data and published literature are used. No plant or proprietary data
 are included. All artefacts are written in English.
+
+## Results at a glance
+
+Journal-style figures (84 mm single column, Times-like serif 7 pt, Okabe-Ito colours), one per file. PNG 600 dpi in `figures/png/`, vector PDF in `figures/pdf/`. Rebuild with `python figures/make_figures.py` (needs numpy and matplotlib). The script reads only `results/metrics.json` and asserts each plotted number against the value printed in this README or in `docs/results.md`. Nothing is recomputed or retrained.
+
+| Figure | Caption (n, protocol) | Reading |
+| --- | --- | --- |
+| `fig01_rule_failures_by_category` | D01 synthetic corrupt copy (2,133 rows), 38 rules: failing rows per rule category, summed over rules. | Unit and range rules catch the most rows (388), then math invariants (244). The one Tier 2 physics rule fails on 37 rows. |
+| `fig02_rules_failed_per_dataset` | Synthetic corrupt copies of D01, D04, D09. Rules failed vs rules in the gate. | The gate rejects all three copies (21 of 38, 6 of 12, 5 of 14 rules fail). |
+| `fig03_d01_ablation_ladder` | D01, 5 seeds, clean untouched test splits. Accuracy, mean ± SD, after each gate stage. | Accuracy rises from 0.7474 to 0.7856 (+3.8 pp). The clean oracle with the same model is 0.8103. |
+| `fig04_campaign_leakage` | D01 curated (1,939 plates, 239 mill campaigns), 5-fold CV. | Plain stratified K-fold overstates accuracy by 5.3 pp and macro-F1 by 9.1 pp against campaign-grouped K-fold. |
+| `fig05_d04_mae_recovery` | D04 MatBench steels, 5 official folds, yield-strength MAE, mean ± SD. | Gate cuts MAE from 452.2 to 82.1 MPa. The clean oracle is 79.1 MPa. |
+| `fig06_d09_mae_recovery` | D09 steel energy, chronological 80/20 split, MAE (log axis). | Gate cuts MAE from 2,875.59 to 5.10 kWh. The clean oracle is 5.14 kWh. |
+| `fig07_d09_temporal_leakage` | D09, random vs chronological 80/20 split on clean data. | A random split gives 4.31 kWh, which understates the chronological error (5.14 kWh) by 0.83 kWh. |
+
+Caveats:
+- All "before gate" bars (`fig01`, `fig02`, `fig03` first stage, `fig05`, `fig06`) use explicitly synthetic corruptions applied by this repo. They show what the gate recovers, not the error rate of real plant data.
+- Error bars are SD over 5 seeds (`fig03`) or 5 folds (`fig04`, `fig05`). `fig06` and `fig07` are single runs and have no error bars.
+- The x-axis of `fig03` and the y-axis of `fig04` do not start at zero, to make the stage differences readable.
+- `fig01` counts failing rows per rule and sums them by category, so one row can be counted more than once.
+- No plot of the post-gate confusion matrix or raw-data anomalies is made here: the committed `docs/figures/c02_diagnostics.svg` already shows them.
